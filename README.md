@@ -1,187 +1,83 @@
-# Y2K Tropical Vibes 🌴🌴✨
+# 🌴 bookie - Y2K Tropical Vibes 🌴
 
-A vibrant Y2K tropical-themed website for book and film recommendations with user authentication and a personalized watch later list.
+A fun, retro Y2K-themed website for discovering and managing your favorite books and films!
 
-## Features
+## Features ✨
 
-✨ **Y2K Tropical Aesthetics**
-- Neon pink (#ff69b4), cyan (#00d4ff), and electric yellow (#ffff00) color scheme
-- Tropical cursor with glow effects
-- Glassmorphic UI design with backdrop filters
-- Smooth animations and transitions
+- **📖 Book Recommendations** - Curated books with real reviews
+- **🎬 Film Recommendations** - Classic Y2K teen films
+- **💖 Watch Later List** - Save your favorites with local storage
+- **⚡ Filter by Vibe** - Sort by genres and moods
+- **🌟 Y2K Aesthetic** - Retro design with tropical colors and custom cursor
+- **🎯 No Backend Required** - Pure frontend with localStorage
 
-📚 **Book Recommendations**
-- Curated list of Y2K-themed books
-- Real user reviews and ratings
-- Author information and descriptions
-- One-click addition to watch later list
+## Colors 🎨
 
-🎬 **Film Recommendations**
-- Classic Y2K teen films including:
-  - 10 Things I Hate About You
-  - She's the Man
-  - Mean Girls
-  - Clueless
-  - The Princess Diaries
-  - And more!
-- Film year and detailed descriptions
-- Star ratings
+- Cyber Cyan: `#0df0ff`
+- Pastel Hibiscus Pink: `#ffe3f1`
+- Hot Pink: `#ff007f`
+- Neon Lime: `#bfff00`
+- Deep Cyber Purple: `#1a0033`
 
-🔐 **User Authentication**
-- Sign up with username, email, and password
-- Secure login with JWT tokens
-- Password hashing with bcryptjs
-- Persistent login with localStorage
+## How to Run 🚀
 
-📋 **Watch Later List**
-- Save books and films to your personal list
-- Only accessible to logged-in users
-- Add/remove items easily
-- Persistent storage
-
-## Tech Stack
-
-**Frontend:**
-- HTML5
-- CSS3 (Custom properties, Grid, Flexbox, Animations)
-- Vanilla JavaScript
-- Local Storage API
-
-**Backend:**
-- Node.js
-- Express.js
-- JWT (JSON Web Tokens)
-- bcryptjs
-- JSON file database
-
-## Installation
-
-### Prerequisites
-- Node.js (v14 or higher)
-- npm
-
-### Setup
-
-1. Clone the repository
+### Local Development
 ```bash
-git clone https://github.com/kiast4r/bookie.git
-cd bookie
+python -m http.server 3000
 ```
 
-2. Install dependencies
-```bash
-npm install
-```
+Then visit `http://localhost:3000`
 
-3. Create environment file
-```bash
-cp .env.example .env
-```
+### Deploy to Render
 
-4. Update `.env` with your settings
-```
-PORT=5000
-JWT_SECRET=your_super_secret_key_here
-DB_PATH=./data/db.json
-```
+1. Push to GitHub
+2. Go to [render.com](https://render.com)
+3. Create Static Site
+4. Connect your repository
+5. Build command: `npm run build` (or leave blank)
+6. Publish directory: `public`
 
-5. Start the server
-```bash
-npm start
-```
-
-The app will be available at `http://localhost:5000`
-
-## Project Structure
+## File Structure 📁
 
 ```
 bookie/
 ├── public/
-│   ├── index.html          # Main HTML file
-│   ├── styles.css          # Tropical Y2K styling
-│   ├── script.js           # Client-side logic
-│   └── data.js             # Books and films data
-├── data/
-│   └── db.json             # User data storage
-├── server.js               # Express server
-├── package.json            # Dependencies
-└── README.md               # This file
+│   ├── index.html      # Main page
+│   ├── style.css       # Y2K styling
+│   ├── app.js          # App logic
+│   └── data.js         # Books & films data
+├── package.json
+└── README.md
 ```
 
-## API Endpoints
+## How to Use 🎯
 
-### Authentication
-- `POST /api/auth/signup` - Create new account
-- `POST /api/auth/login` - Login to account
+1. Browse books and films
+2. Click **+ Add to List** to save to Watch Later
+3. Click **💖 My Watch Later** tab to see your list
+4. Remove items anytime
+5. All data is saved in browser storage!
 
-### Watch Later
-- `GET /api/watchlater` - Get user's watch later list (requires auth)
-- `POST /api/watchlater` - Add item to watch later (requires auth)
-- `DELETE /api/watchlater/:id` - Remove item from watch later (requires auth)
+## Customize 🎨
 
-## Usage
-
-1. **Explore Content**: Browse books and films without logging in
-2. **Create Account**: Click "Sign Up" to create a new account
-3. **Add to Watch Later**: After logging in, click "Add to Watch Later" on any item
-4. **View Your List**: Click "Watch Later" in the navigation bar
-5. **Manage List**: Remove items from your watch later list anytime
-
-## Customization
-
-### Add More Books/Films
-Edit `public/data.js` to add new items:
-
+### Add More Books
+Edit `public/data.js`:
 ```javascript
 const newBook = {
-  id: 'book-7',
-  title: 'Your Book Title',
-  author: 'Author Name',
-  rating: '★★★★★',
-  reviewer: 'Name, Age - City',
-  review: 'Your review text here',
-  description: 'Short description',
-  emoji: '📚'
+    id: 'book-7',
+    title: 'Your Title',
+    author: 'Author Name',
+    rating: '⭐⭐⭐⭐⭐ 5/5',
+    genre: 'Fiction',
+    review: 'Your review here',
+    reviewer: '@your.handle'
 };
+books.push(newBook);
 ```
 
 ### Change Colors
-Update CSS variables in `public/styles.css`:
-
-```css
-:root {
-  --primary: #ff69b4;    /* Neon pink */
-  --secondary: #00d4ff;  /* Cyan */
-  --tertiary: #ffff00;   /* Electric yellow */
-  --dark: #1a0033;       /* Dark purple */
-  --light: #fffacd;      /* Cream */
-  --accent: #ff1493;     /* Hot pink */
-}
-```
-
-## Features to Add (Future)
-
-- [ ] Database migration to MongoDB/PostgreSQL
-- [ ] User profile pages
-- [ ] Social sharing features
-- [ ] Rating system for user reviews
-- [ ] Search and filter functionality
-- [ ] Recommendation algorithm
-- [ ] Dark/Light mode toggle
-- [ ] Mobile app version
-
-## Contributing
-
-Feel free to submit issues and enhancement requests!
-
-## License
-
-MIT License - feel free to use this project for personal or commercial purposes
-
-## Author
-
-Created with 💖 and tropical vibes by kiast4r
+Edit the `:root` variables in `public/style.css`
 
 ---
 
-**Let's keep the Y2K tropical aesthetic alive!** 🌴🌴✨
+**Made with 💖 and tropical vibes** 🌺✨
